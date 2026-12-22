@@ -40,7 +40,7 @@ def handle_client(client_socket, client_address):
     client_socket.send(encrypted_aes_key)
     
     clients.append((client_socket, aes_key))
-    
+
     while True:
         encrypted_message = client_socket.recv(1024)
         decrypted_message = decrypt_message(aes_key, encrypted_message)
